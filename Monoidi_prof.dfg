@@ -1,0 +1,40 @@
+begin_problem(Monoidi).
+
+list_of_descriptions.
+name({* Unicita' Elemento Neutro *}).
+author({* Vincenzo Marra *}).
+status(unsatisfiable).
+description({* Un elemento di un monoide ammette al piu' un elemento neutro *}).
+end_of_list.
+ 
+list_of_symbols.
+
+functions[(u,0),(m,2)].
+
+end_of_list.
+ 
+list_of_formulae(axioms).
+ 
+% Associativita' della moltiplicazione m
+
+formula(forall([x,y,z],equal(m(m(x,y),z),m(x,m(y,z)))),1).
+
+% L'elemento u e' neutro a destra per m
+
+formula(forall([x],equal(m(x,u),x)),2).
+
+% L'elemento u e' neutro a sinistra per m
+
+formula(forall([x],equal(m(u,x),u)),3).
+
+end_of_list.
+ 
+list_of_formulae(conjectures).
+
+% Ogni elemento neutro x coincide con u
+
+formula(forall([x],implies(forall([y],and(equal(m(x,y),y),equal(m(y,x),y))),equal(x,u))),4).
+ 
+end_of_list.
+ 
+end_problem. 

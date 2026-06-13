@@ -1,0 +1,30 @@
+begin_problem(Tutorial).
+
+list_of_descriptions.
+	name({*Socrate_tutorial*}).
+	author({*Carlo Chiarentin*}).
+	status(unsatisfiable).
+	description({*Socrate è umano, gli umani sono mortali, quindi Socrate è mortale*}).
+end_of_list.
+
+list_of_symbols.
+	functions[(Socrate, 0)].
+	predicates[(Umano, 1),(Mortale, 1)].
+end_of_list.
+
+list_of_formulae(axioms).
+	formula(Umano(Socrate), 1).
+	formula(forall([x], implies(Umano(x), Mortale(x))), 2).
+end_of_list.
+
+list_of_formulae(conjectures).
+	formula(Mortale(Socrate), 3).
+end_of_list.
+
+list_of_settings(SPASS).
+{*
+set_flag(DocProof,1).
+*}
+end_of_list.
+
+end_problem.

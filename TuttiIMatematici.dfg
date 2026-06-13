@@ -1,0 +1,32 @@
+begin_problem(TuttiIMatematici).
+
+list_of_descriptions.
+	name({*Tutti i Matematici*}).
+	author({*Carlo Chiarentin*}).
+	status(unsatisfiable).
+	description({*Alcune persone non sono intelligenti*}).
+end_of_list.
+
+list_of_symbols.
+	predicates[(Persona,1), (Matematico,1), (Intelligente,1)].
+end_of_list.
+
+list_of_formulae(axioms).
+% Ogni matematico è intelligente
+	formula(forall([x], implies(Matematico(x), Intelligente(x))), 1).
+% Esiste una persona non intelligente
+	formula(exists([x], implies(Persona(x), not (Intelligente(x)))), 2).
+end_of_list.
+
+list_of_formulae(conjectures).
+% Esiste una persona che non è un matematico
+	formula(exists([x], implies(Persona(x), not (Matematico(x)))), 3).
+end_of_list.
+
+list_of_settings(SPASS).
+{*
+set_flag(DocProof,1).
+*}
+end_of_list.
+
+end_problem.

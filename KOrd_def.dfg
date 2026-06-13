@@ -1,0 +1,62 @@
+begin_problem(Tutorial).
+
+list_of_descriptions.
+name({*Modello dei campi ordinati*}).
+author({*Carlo Chiarentin*}).
+status(unsatisfiable).
+description({*Definizione*}).
+end_of_list.
+
+list_of_symbols.
+	functions[(m,2), (s,2), (o, 1), (u, 0), (z, 0)].
+	predicates[(min, 2)].
+end_of_list.
+
+list_of_formulae(axioms).
+% Definizione di anello commutativo
+	% Associatività della somma
+		formula(forall([a, b, c], equal(s(s(a, b), c), s(a, s(b, c)))), 1).
+	% Commutatività della somma
+		formula(forall([a, b], equal(s(a, b), s(b, a))), 2).
+	% Elemento neutro della somma a dx
+		formula(forall([a], equal(s(a, z), a)), 3).
+	% Proprieta degli opposti a dx
+		formula(forall([a], equal(s(a, o(a)), z)), 4).
+	% Associatività del prodotto
+		formula(forall([a, b, c], equal(m(m(a, b), c), m(a, m(b, c)))), 5).
+	% Commutatività del prodotto
+		formula(forall([a, b], equal(m(a, b), m(b, a))), 6).
+	% Elemento neutro del prodotto a dx
+		formula(forall([a], equal(m(a, u), a)), 7).
+	% Distributività a sx
+		formula(forall([a, b, c], equal(m(a, s(b, c)), s(m(a, b), m(a, c)))), 8).
+% Proprietà di campo
+	% 0 =/= 1
+		formula(not(equal(z, u)), 9).
+	% Inverso moltiplicativo
+		formula(forall([a], implies(not(equal(a, z)), exist([b], equal(m(a, b), u)))), 10).
+% Proprietà dell'ordine
+	% Riflessivià
+		formula(forall([x], min(x, x)), 11).
+	% Antisimmetria
+		formula(forall([x, y], implies(min(x, y), not(min(y, x)))), 12).
+	% Transitività
+		formula(forall([x, y, z], implies(and(min(x, y), min(y, z)), min(x, z))), 13).
+	% Totalità
+		formula(forall([x, y], or(min(x, y), min(y, x))), 14).
+	% Invarianza per traslazioni
+		formula(forall([a, b, c], implies(min(a, b), min(s(a, c), s(b, c)))), 15).
+	% Legge dei segni
+		formula(forall([a, b], implies(and(min(z, a), min(z, b)), min(z, m(a, b)))), 16).
+end_of_list.
+
+list_of_formulae(conjectures).
+end_of_list.
+
+list_of_settings(SPASS).
+{*
+set_flag(DocProof,1).
+*}
+end_of_list.
+
+end_problem.

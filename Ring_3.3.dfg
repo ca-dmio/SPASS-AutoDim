@@ -1,0 +1,45 @@
+begin_problem(Tutorial).
+
+list_of_descriptions.
+name({*Modello degli anelli*}).
+author({*Carlo Chiarentin*}).
+status(unsatisfiable).
+description({*Prop 3.3, l'opposto commuta con il prodotto*}).
+end_of_list.
+
+list_of_symbols.
+	functions[(m,2), (s,2), (o, 1), (u, 0), (z, 0)].
+end_of_list.
+
+list_of_formulae(axioms).
+% Associatività della somma
+	formula(forall([a, b, c], equal(s(s(a, b), c), s(a, s(b, c)))), 1).
+% Commutatività della somma
+	formula(forall([a, b], equal(s(a, b), s(b, a))), 2).
+% Elemento neutro della somma a dx
+	formula(forall([a], equal(s(a, z), a)), 3).
+% Proprieta degli opposti a dx
+	formula(forall([a], equal(s(a, o(a)), z)), 4).
+% Associatività del prodotto
+	formula(forall([a, b, c], equal(m(m(a, b), c), m(a, m(b, c)))), 5).
+% Elemento neutro del prodotto a sx
+	formula(forall([a], equal(m(u, a), a)), 6).
+% Elemento neutro del prodotto a dx
+	formula(forall([a], equal(m(a, u), a)), 7).
+% Distributività a sx
+	formula(forall([a, b, c], equal(m(a, s(b, c)), s(m(a, b), m(a, c)))), 8).
+% Distributività a dx
+	formula(forall([a, b, c], equal(m(s(b, c), a), s(m(b, a), m(c, a)))), 9).
+end_of_list.
+
+list_of_formulae(conjectures).
+	formula(forall([a, b], and(equal(m(o(a), b), o(m(a, b))), equal(m(a, o(b)), o(m(a, b))))), 10).
+end_of_list.
+
+list_of_settings(SPASS).
+{*
+set_flag(DocProof,1).
+*}
+end_of_list.
+
+end_problem.

@@ -1,0 +1,32 @@
+begin_problem(Semigruppi).
+
+list_of_descriptions.
+name({* Modello dei semigruppi *}).
+author({* Carlo Chiarentin *}).
+status(unsatisfiable).
+description({* Se un semigruppo ha un elemento neutro, è unico *}).
+end_of_list.
+
+list_of_symbols.
+	functions[(m, 2)].
+end_of_list.
+
+list_of_formulae(axioms).
+% Associativita' della moltiplicazione m
+	formula(forall([x, y, z], equal(m(m(x, y), z), m(x, m(y, z)))), 1).
+% Esiste un elemento con la proprietò di elemento neutro
+	formula(exists([x], forall([y], and(equal(m(x, y), y), equal(m(y, x), y)))), 2).
+end_of_list.
+
+list_of_formulae(conjectures).
+% Per ogni x,y, se hanno entambi la proprietà di essere elemento neutro allora sono uguali
+	formula(forall([x, y], implies(forall([z], and(and(equal(m(x,z), z), equal(m(z,x), z)), and(equal(m(y,z), z), equal(m(z,y), z)))), equal(x, y))), 3).
+end_of_list.
+
+list_of_settings(SPASS).
+{*
+set_flag(DocProof,1).
+*}
+end_of_list.
+
+end_problem.
